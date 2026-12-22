@@ -26,7 +26,7 @@ class ListService
             [
                 'intro'        => 'Výzva kresťanov proti nenávisti, 24. január 2025',
                 'title'        => 'My, obyvatelia Slovenskej republiky,',
-                'enabled'      => true,
+                'enabled'      => false,
                 'slug'     => 'vyzva-2025',
                 'limit'        => 60,
                 'perex'        => '',
