@@ -1,0 +1,54 @@
+# Local environment, the site is at http://localhost:8091 and the mail it sends at http://localhost:8027.
+#   docker compose up -d --build
+#   docker compose exec app composer install
+#   docker compose exec app bin/console doctrine:migrations:migrate -n
+#   docker compose exec app bin/console sass:build --watch
+services:
+  app:
+    build:
+      context: .
+      args:
+        PHP: ${PHP:-8.6}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # These win over .env and .env.local
+      DATABASE_URL: mysql://root:root@db:3306/krestaniaprotinenavisti?serverVersion=8.4.0&charset=utf8mb4
+      MAILER_DSN: smtp://mailpit:1025
+      ROUTER_HOST: localhost:${APP_PORT:-8091}
+    ports:
+      - 127.0.0.1:${APP_PORT:-8091}:80
+    volumes:
+      - ./:/app
+
+  db:
+    image: mysql:8.4
+    environment:
+      TZ: Europe/Bratislava
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: krestaniaprotinenavisti
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # -h127.0.0.1: the server that initialises the database listens on the socket only
+      test: ["CMD", "mysqladmin", "ping", "-h127.0.0.1", "-uroot", "-proot"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  # Catches all mail the app sends
+  mailpit:
+    image: axllent/mailpit:v1.33
+    ports:
+      - 127.0.0.1:${MAIL_PORT:-8027}:8025
+
+# The subnet is given by hand: Docker's own address pools on this machine are used up by other projects' networks.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${SUBNET:-10.223.20.0/24}
+
+volumes:
+  mysql-data:

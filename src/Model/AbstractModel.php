@@ -3,8 +3,8 @@
 namespace App\Model;
 
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\DBALException;
-use Doctrine\DBAL\Driver\Statement;
+use Doctrine\DBAL\Exception;
+use Doctrine\DBAL\Result;
 
 class AbstractModel
 {
@@ -21,18 +21,11 @@ class AbstractModel
     /**
      * @param string $sql
      * @param array $parameters
-     * @return Statement
-     * @throws DBALException
+     * @return Result
+     * @throws Exception
      */
-    protected function query(string $sql, array $parameters = []): Statement
+    protected function query(string $sql, array $parameters = []): Result
     {
-        $queryParameters = [];
-
-        foreach ($parameters as $parameterName => $parameter)
-        {
-            $queryParameters[$parameterName] = $parameter;
-        }
-
         $statement = $this->connection->prepare($sql);
 
         foreach ($parameters as $name => $value)
@@ -40,8 +33,6 @@ class AbstractModel
             $statement->bindValue($name, $value[0], $value[1]);
         }
 
-        $statement->execute();
-
-        return $statement;
+        return $statement->executeQuery();
     }
 }
