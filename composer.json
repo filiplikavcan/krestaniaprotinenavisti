@@ -1,61 +1,62 @@
 {
     "type": "project",
     "license": "proprietary",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
     "require": {
-        "php": "^8.2.1",
+        "php": ">=8.6",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "composer/package-versions-deprecated": "1.11.99.5",
-        "doctrine/common": "^3",
-        "doctrine/doctrine-bundle": "^2",
-        "doctrine/doctrine-migrations-bundle": "^2",
-        "doctrine/orm": "^2",
-        "karser/karser-recaptcha3-bundle": "^0.2.0",
-        "optimaize/nameapi-client-php": "^5.0",
+        "doctrine/dbal": "^4.6",
+        "doctrine/doctrine-bundle": "^3.4",
+        "doctrine/doctrine-migrations-bundle": "^4.0",
+        "karser/karser-recaptcha3-bundle": "^0.3.0",
         "symfony/apache-pack": "^1.0",
-        "symfony/console": "5.*",
-        "symfony/dotenv": "6.*",
-        "symfony/flex": "^1.3.1",
-        "symfony/form": "6.*",
-        "symfony/framework-bundle": "5.*",
-        "symfony/mailer": "5.*",
-        "symfony/string": "6.*",
-        "symfony/templating": "6.*",
-        "symfony/twig-bundle": "6.*",
-        "symfony/validator": "6.*",
-        "symfony/webpack-encore-bundle": "^1.7",
-        "symfony/yaml": "6.*",
+        "symfony/asset": "8.2.*",
+        "symfony/asset-mapper": "8.2.*",
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
+        "symfony/flex": "^2",
+        "symfony/form": "8.2.*",
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/http-client": "8.2.*",
+        "symfony/mailer": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/string": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/validator": "8.2.*",
+        "symfony/yaml": "8.2.*",
+        "symfonycasts/sass-bundle": "^0.10.0",
+        "twbs/bootstrap": "^4.6.2",
         "twig/extra-bundle": "^3.0",
         "twig/twig": "^3.0"
     },
     "config": {
-        "preferred-install": {
-            "*": "dist"
-        },
-        "sort-packages": true,
         "allow-plugins": {
-            "composer/package-versions-deprecated": true,
-            "symfony/flex": true
-        }
+            "symfony/flex": true,
+            "symfony/runtime": true
+        },
+        "bump-after-update": false,
+        "sort-packages": true
     },
     "autoload": {
         "psr-4": {
             "App\\": "src/"
         }
     },
-    "autoload-dev": {
-        "psr-4": {
-            "App\\Tests\\": "tests/"
-        }
-    },
     "replace": {
-        "paragonie/random_compat": "2.*",
         "symfony/polyfill-ctype": "*",
         "symfony/polyfill-iconv": "*",
         "symfony/polyfill-php72": "*",
-        "symfony/polyfill-php71": "*",
-        "symfony/polyfill-php70": "*",
-        "symfony/polyfill-php56": "*"
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php74": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*",
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*",
+        "symfony/polyfill-php85": "*",
+        "symfony/polyfill-php86": "*"
     },
     "scripts": {
         "auto-scripts": {
@@ -67,6 +68,10 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
+        ],
+        "build-assets": [
+            "@php bin/console sass:build --env=prod",
+            "@php bin/console asset-map:compile --env=prod"
         ]
     },
     "conflict": {
@@ -75,7 +80,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "5.*"
+            "require": "8.2.*"
         }
     }
 }

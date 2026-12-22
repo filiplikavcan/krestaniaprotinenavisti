@@ -1,0 +1,12 @@
+symfonycasts_sass:
+    embed_sourcemap: '%kernel.debug%'
+    root_sass:
+        - '%kernel.project_dir%/assets/scss/app.scss'
+    sass_options:
+        load_path:
+            - '%kernel.project_dir%/vendor/twbs'
+
+when@prod:
+    symfonycasts_sass:
+        sass_options:
+            style: compressed

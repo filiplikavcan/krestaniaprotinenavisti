@@ -12,7 +12,7 @@ final class Version20221105182800 extends AbstractMigration
     public function up(Schema $schema) : void
     {
         $table = $schema->getTable('signature');
-        $table->addColumn('petition', 'string', ['notnull' => true]);
+        $table->addColumn('petition', 'string', ['length' => 255, 'notnull' => true]);
     }
 
     public function down(Schema $schema) : void

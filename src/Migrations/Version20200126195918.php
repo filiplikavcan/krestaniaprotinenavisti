@@ -13,7 +13,7 @@ final class Version20200126195918 extends AbstractMigration
     {
         $table = $schema->createTable('newsletter');
         $table->addColumn('id', 'integer', ['autoincrement' => true,]);
-        $table->addColumn('name', 'string');
+        $table->addColumn('name', 'string', ['length' => 255]);
         $table->addColumn('created_at', 'datetime');
         $table->setPrimaryKey(['id']);
 

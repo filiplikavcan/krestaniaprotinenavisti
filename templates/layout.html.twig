@@ -22,7 +22,7 @@
     {% set meta_title = 'Kresťania proti nenávisti' %}
     {% set meta_description = 'My, občania Slovenskej republiky, veríme, že autenticky žité kresťanské hodnoty vo svojej komplexnosti slúžia spoločnému dobru. Výber len niektorých a ich zneužívanie na rozdeľovanie spoločnosti a budovanie nenávisti nemá nič spoločné s posolstvom evanjelia.' %}
     {% set fb_share_version = fb_share_version | default(2023) %}
-    {% set image_url = absolute_url(asset('build/images/quote-' ~ fb_share_version ~ '.png')) %}
+    {% set image_url = absolute_url(asset('images/quote-' ~ fb_share_version ~ '.png')) %}
     {% set site_url = url('homepage', {version: fb_share_version}) %}
 
     <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="015a6801-96d6-4a05-a5f2-f2afca77bf19"
@@ -49,7 +49,7 @@
     <meta property="twitter:description" content="{{ meta_description }}">
     <meta property="twitter:image" content="{{ image_url }}">
 
-    <link rel="stylesheet" href="{{ asset('build/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('scss/app.scss') }}">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     {% block stylesheets %}{% endblock %}
 </head>
@@ -57,14 +57,14 @@
 <div class="page">
     <div class="logo-holder">
         <a href="/" class="logo">
-            <img src="{{ asset('build/images/logo-white.svg') }}" class="logo-image"
+            <img src="{{ asset('images/logo-white.svg') }}" class="logo-image"
                  alt="Logo Kresťania proti nenávisti v tvare kríža vytvoreného z bodiek">
         </a>
     </div>
     <div class="top-menu">
         <div class="top-menu-link">
             <a href="https://www.facebook.com/krestaniaprotinenavisti" target="_blank">Sledujte nás<img
-                        src="{{ asset('build/images/icon-fb.png') }}" width="32"></a>
+                        src="{{ asset('images/icon-fb.png') }}" width="32"></a>
         </div>
     </div>
     {% block body %}{% endblock %}
@@ -91,7 +91,7 @@
                     </div>
                 {% endif %}
                 <div class="col-sm-6">
-                    <img src="{{ asset('build/images/logo-purple.svg') }}" height="70"
+                    <img src="{{ asset('images/logo-purple.svg') }}" height="70"
                          alt="Logo Kresťania proti nenávisti v tvare kríža vytvoreného z bodiek">
                 </div>
                 <div class="col-sm-6">

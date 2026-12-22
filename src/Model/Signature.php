@@ -4,7 +4,7 @@ namespace App\Model;
 
 use App\Entity\Signature as SignatureEntity;
 use DateTimeImmutable;
-use Doctrine\DBAL\DBALException;
+use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\DBAL\Types\Types;
 use Exception;
 use Generator;
@@ -24,7 +24,7 @@ class Signature extends AbstractModel
                     AND
                 verified_at IS NOT NULL', [
             'petition' => [$petition, Types::STRING]
-        ])->fetch()['signatures_count'];
+        ])->fetchAssociative()['signatures_count'];
     }
 
     public function visibleSignaturesCount(string $petition): int
@@ -39,7 +39,7 @@ class Signature extends AbstractModel
                     AND
                 verified_at IS NOT NULL', [
             'petition' => [$petition, Types::STRING]
-        ])->fetch()['signatures_count'];
+        ])->fetchAssociative()['signatures_count'];
     }
 
     /**
@@ -58,7 +58,7 @@ class Signature extends AbstractModel
                 id = :id', [
             'id' => [$signature->getId(), Types::INTEGER],
             'notification_count' => [$signature->getNotificationCount() + 1, Types::INTEGER],
-        ])->execute();
+        ]);
 
         return true;
     }
@@ -119,7 +119,7 @@ class Signature extends AbstractModel
             'limit' => [$limit, Types::INTEGER],
         ]);
 
-        while ($rawData = $query->fetch()) {
+        while ($rawData = $query->fetchAssociative()) {
             yield $this->entity($rawData);
         }
     }
@@ -155,9 +155,9 @@ class Signature extends AbstractModel
         $signature->setCity($rawData['city']);
         $signature->setEmail($rawData['email']);
         $signature->setOccupation($rawData['occupation']);
-        $signature->setAllowDisplay((boolean)$rawData['allow_display']);
-        $signature->setAgreeWithSupportstatement((boolean)$rawData['agree_with_support_statement']);
-        $signature->setAgreeWithContactLater((boolean)$rawData['agree_with_contact_later']);
+        $signature->setAllowDisplay((bool)$rawData['allow_display']);
+        $signature->setAgreeWithSupportstatement((bool)$rawData['agree_with_support_statement']);
+        $signature->setAgreeWithContactLater((bool)$rawData['agree_with_contact_later']);
         $signature->setHash($rawData['hash']);
         $signature->setCreatedAt(DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $rawData['created_at']));
         $signature->setVerifiedAt(null === $rawData['verified_at'] ? null : DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $rawData['verified_at']));
@@ -190,7 +190,7 @@ class Signature extends AbstractModel
             LIMIT 
                 ' . $limit);
 
-        foreach ($query->fetchAll() as $rawData) {
+        foreach ($query->fetchAllAssociative() as $rawData) {
             yield $this->entity($rawData);
         }
     }
@@ -212,7 +212,7 @@ class Signature extends AbstractModel
             'petition' => [$petition, Types::STRING]
         ]);
 
-        foreach ($query->fetchAll() as $rawData) {
+        foreach ($query->fetchAllAssociative() as $rawData) {
             yield $this->entity($rawData);
         }
     }
@@ -233,7 +233,7 @@ class Signature extends AbstractModel
             'petition' => [$petition, Types::STRING]
         ]);
 
-        while ($rawData = $query->fetch()) {
+        while ($rawData = $query->fetchAssociative()) {
             yield $this->entity($rawData);
         }
     }
@@ -256,7 +256,7 @@ class Signature extends AbstractModel
         $result = [];
         $prefixed = [];
 
-        while ($row = $statement->fetch()) {
+        while ($row = $statement->fetchAssociative()) {
             if (!empty($row['occupation'])) {
                 foreach (preg_split('/[ |\/,\.\-]/', $row['occupation']) as $word) {
                     $baseWord = u($word)->ascii()->trim()->trim('-')->lower();
@@ -312,7 +312,7 @@ class Signature extends AbstractModel
                 SUM(IF(verified_at IS NULL, 1, 0)) / COUNT(*) * 100 AS unverified_rate
             FROM
                 signature
-            LIMIT 1')->fetch();
+            LIMIT 1')->fetchAssociative();
     }
 
     public function hourlyStats()
@@ -326,8 +326,8 @@ class Signature extends AbstractModel
                 SUM(IF(verified_at IS NULL, 1, 0)) / COUNT(*) * 100 AS unverified_rate
             FROM
                 signature
-            GROUP BY age
-            ORDER BY age DESC')->fetchAll();
+            GROUP BY age, `hour`
+            ORDER BY age DESC')->fetchAllAssociative();
     }
 
     public function create()
@@ -388,7 +388,7 @@ class Signature extends AbstractModel
     {
         $rawData = $this->query('SELECT * FROM signature WHERE hash = :hash', [
             'hash' => [$hash, Types::STRING]
-        ])->fetch();
+        ])->fetchAssociative();
 
         if (false === $rawData) {
             return null;
@@ -428,7 +428,7 @@ class Signature extends AbstractModel
             LIMIT 1
             ", [
             'hash' => [$hash, Types::STRING],
-        ])->fetch();
+        ])->fetchAssociative();
 
         return false === $rawData ? null : $this->entity($rawData);
     }
@@ -448,7 +448,7 @@ class Signature extends AbstractModel
             WHERE 
                 id = :id', [
             'id' => [$signatureId, Types::INTEGER]
-        ])->execute();
+        ]);
 
         $this->query('
             UPDATE 
@@ -461,6 +461,6 @@ class Signature extends AbstractModel
                 newsletter_id = :newsletter_id', [
             'signature_id' => [$signatureId, Types::INTEGER],
             'newsletter_id' => [$newsletterId, Types::INTEGER],
-        ])->execute();
+        ]);
     }
 }

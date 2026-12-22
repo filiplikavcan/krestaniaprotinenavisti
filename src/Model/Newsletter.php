@@ -4,7 +4,7 @@ namespace App\Model;
 
 use App\Entity\Newsletter as NewsletterEntity;
 use DateTimeImmutable;
-use Doctrine\DBAL\DBALException;
+use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\DBAL\Types\Types;
 
 class Newsletter extends AbstractModel
@@ -27,7 +27,7 @@ class Newsletter extends AbstractModel
                 id = :id
             LIMIT 1', [
             'id' => [$newsletterId, Types::INTEGER]
-        ])->fetch();
+        ])->fetchAssociative();
 
         return false === $rawData ? null : $this->entity($rawData);
     }
