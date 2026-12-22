@@ -52,6 +52,7 @@ class HomepageController extends AbstractController
                 'current_list' => $currentList,
             ] + ($list['enabled'] ? [
                 'form' => $form->createView(),
+            ] : []) + ($list['enabled'] || $list['slug'] === $currentList['slug'] ? [
                 'last_signatures' => $signatureModel->lastVisibleSignatures($list['limit'], $list['slug']),
                 'signatures_count' => $signatureModel->signaturesCount($list['slug']),
             ] : []));
