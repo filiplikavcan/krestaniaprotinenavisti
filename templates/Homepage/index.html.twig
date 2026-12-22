@@ -52,9 +52,11 @@
 
                 <div class="perex">
                     <p class="perex-intro mb-3">{{ intro }}</p>
-                    <div class="mb-5">
-                        <a href="#podpisat-vyhlasenie" class="signature-button">Podpísať výzvu</a>
-                    </div>
+                    {% if form_enabled %}
+                        <div class="mb-5">
+                            <a href="#podpisat-vyhlasenie" class="signature-button">Podpísať výzvu</a>
+                        </div>
+                    {% endif %}
                     <h1 class="perex-title">{{ title }}</h1>
 
                     {% if perex is not empty %}
@@ -72,7 +74,7 @@
                     {% include 'Homepage/_body/' ~ body_template %}
                 </div>
             </div>
-            {% if form_enabled %}
+            {% if last_signatures is defined %}
                 <div class="col-md-4">
 
                     {#                    <a href="#podpisat-vyhlasenie" class="signature-button">Podpísať výzvu</a> #}
@@ -99,6 +101,8 @@
                         {#                        <a href="#podpisat-vyhlasenie" class="signature-button">Podpísať výzvu</a> #}
                     </div>
                 </div>
+            {% endif %}
+            {% if form_enabled %}
                 <div class="col-md-12">
                     <hr>
                 </div>
